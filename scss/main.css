@@ -12040,4 +12040,8 @@ p {
   position: relative;
   height: 200px;
   z-index: 1;
+}
+
+.text-justify {
+  text-align: justify;
 }/*# sourceMappingURL=main.css.map */
