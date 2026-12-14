@@ -16,5 +16,36 @@ footer.footer {
 }
 
 main {
-    margin-bottom: 253px; /* Height of the footer */
+    margin-bottom: 145px; /* Height of the footer */
+}
+
+p{
+    font-family: $font-family-serif;
+    font-size: 18px;
+}
+
+.hero-scene {
+    position : relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+
+    &::before{
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url('../images/buffetcrush-christmas-wallpaper-2009590.jpg');
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.3);
+        z-index: 0;
+    }
+
+    .hero-scene-content {
+        position: relative;
+        height: 200px;
+        z-index: 1;
+    }
 }
