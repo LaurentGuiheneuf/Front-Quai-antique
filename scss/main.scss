@@ -49,8 +49,13 @@ p{
     .hero-scene-content {
         position: relative;
         height: 200px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         z-index: 1;
-        margin-bottom: 20px;
+        text-align: center;
     }
 }
 
@@ -70,14 +75,36 @@ p{
         transform: translate(-50%, -50%);
         color: white;
         opacity: 0;
+        transition : all 0.3s ease;
     }
     
     &:hover{
-        .titre-image{
+        .titre-image,
+        .action-image-buttons{
             opacity: 1;
         }
         img{
             filter: brightness(0.3);
         }
     }
+    .action-image-buttons{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        opacity: 0;
+    }
 }
+
+.container{
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.form-label{
+    color:$primary;
+}
+
