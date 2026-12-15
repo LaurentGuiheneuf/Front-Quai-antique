@@ -11998,19 +11998,22 @@ textarea.form-control-lg {
   }
 }
 html {
-  position: relative;
   min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 footer.footer {
   padding: 15px;
-  position: absolute;
-  bottom: 0;
   width: 100%;
 }
 
 main {
-  margin-bottom: 145px; /* Height of the footer */
+  flex: 1;
 }
 
 p {
@@ -12020,7 +12023,7 @@ p {
 
 .hero-scene {
   position: relative;
-  height: 400px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12040,8 +12043,30 @@ p {
   position: relative;
   height: 200px;
   z-index: 1;
+  margin-bottom: 20px;
 }
 
 .text-justify {
   text-align: justify;
+}
+
+.image-card {
+  position: relative;
+}
+.image-card img {
+  transition: all 0.3s ease;
+}
+.image-card .titre-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  opacity: 0;
+}
+.image-card:hover .titre-image {
+  opacity: 1;
+}
+.image-card:hover img {
+  filter: brightness(0.3);
 }/*# sourceMappingURL=main.css.map */
