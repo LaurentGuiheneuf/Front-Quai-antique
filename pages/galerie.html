@@ -8,48 +8,8 @@
     <div class="text-center pb-4">
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal">Ajouter une photo</button>
     </div>    
-    <div class="row row-cols-2 row-cols-lg-3">
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                <p class="titre-image">Titre</p>
-                <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#SupprimerPhotoModal"><i class="bi bi-trash"></i></button>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                <p class="titre-image">Titre</p>
-            </div>
-        </div>
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                <p class="titre-image">Titre</p>
-            </div>
-        </div>
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                <p class="titre-image">Titre</p>
-            </div>
-        </div>
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                <p class="titre-image">Titre</p>
-            </div>
-        </div>
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                <p class="titre-image">Titre</p>
-            </div>
-        </div>
-    </div>
+    <div id="galleryGrid" class="row row-cols-2 row-cols-lg-3"></div>
+    <div id="galleryMessage" class="alert alert-danger mt-3 d-none" role="alert"></div>
     <div class="text-center pt-4">
         <a href="/reservation" class="btn btn-primary">Reserver</a>
     </div>
@@ -64,7 +24,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form>
+            <form id="editionPhotoForm">
                 <div class="mb-3">
                   <label for="NamePhotoInput" class="form-label">Titre</label>
                   <input type="text" class="form-control" id="NamePhotoInput" placeholder="Lasagnes à la bolognese" name="Titre"> 
@@ -74,7 +34,7 @@
                   <input type="file" class="form-control" id="ImageInput"  name="Image">
                 </div>
                 <div class="text-center">
-                    <button type="button" class="btn btn-primary">Enregistrer</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
                 </div>
             </form>
         </div>
@@ -91,15 +51,13 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form>
+            <form id="supprimerPhotoForm">
                 <div class="mb-3">
-                    <p>Titre</p>
-                    <img class="w-100 rounded-5" src="/images/salahgraphic-chef-4625935.jpg">
-                  <label for="NamePhotoInput" class="form-label">Titre</label>
-                  <input type="text" class="form-control" id="NamePhotoInput" placeholder="Lasagnes à la bolognese" name="Titre"> 
+                    <p id="deletePhotoTitle"></p>
+                    <img id="deletePhotoImage" class="w-100 rounded-5" alt="">
                 </div>
                 <div class="text-center">
-                    <button type="button" class="btn btn-danger">Supprimer</button>
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
                 </div>
             </form>

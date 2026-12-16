@@ -12059,6 +12059,11 @@ p {
   position: relative;
 }
 .image-card img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  height: auto;
+  -o-object-fit: cover;
+     object-fit: cover;
   transition: all 0.3s ease;
 }
 .image-card .titre-image {
@@ -12088,6 +12093,10 @@ p {
   opacity: 0;
 }
 
+#galleryGrid {
+  --bs-gutter-y: 15px;
+}
+
 .container {
   margin-top: 20px;
   margin-bottom: 20px;
@@ -12095,4 +12104,10 @@ p {
 
 .form-label {
   color: #906427;
+}
+
+.allReservations a {
+  display: block;
+  color: #292222;
+  padding: 10px;
 }/*# sourceMappingURL=main.css.map */

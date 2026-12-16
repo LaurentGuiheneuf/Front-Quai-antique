@@ -66,6 +66,10 @@ p{
 .image-card{
     position: relative;
     img{
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        height: auto;
+        object-fit: cover;
         transition: all 0.3s ease;
     }
     .titre-image{
@@ -99,6 +103,10 @@ p{
     }
 }
 
+#galleryGrid{
+    --bs-gutter-y: 15px;
+}
+
 .container{
     margin-top: 20px;
     margin-bottom: 20px;
@@ -108,3 +116,9 @@ p{
     color:$primary;
 }
 
+.allReservations{
+    a{
+        display :block;
+        color : $black;
+        padding : 10px}
+}
