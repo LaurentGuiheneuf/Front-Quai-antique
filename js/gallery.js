@@ -112,10 +112,10 @@ function renderGallery() {
                 <img class="w-100 rounded-5" src="${photo.image}" alt="${escapeHtml(photo.title)}">
                 <p class="titre-image">${escapeHtml(photo.title)}</p>
                 <div class="action-image-buttons">
-                    <button type="button" class="btn btn-outline-light edit-photo" data-photo-id="${photo.id}" aria-label="Modifier ${escapeHtml(photo.title)}">
+                    <button data-show="admin" type="button" class="btn btn-outline-light edit-photo" data-photo-id="${photo.id}" aria-label="Modifier ${escapeHtml(photo.title)}">
                         <i class="bi bi-pencil-square"></i>
                     </button>
-                    <button type="button" class="btn btn-outline-light delete-photo" data-photo-id="${photo.id}" aria-label="Supprimer ${escapeHtml(photo.title)}">
+                    <button data-show="admin" type="button" class="btn btn-outline-light delete-photo" data-photo-id="${photo.id}" aria-label="Supprimer ${escapeHtml(photo.title)}">
                         <i class="bi bi-trash"></i>
                     </button>
                 </div>
