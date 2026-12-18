@@ -34,12 +34,11 @@ p{
     justify-content: center;
     color: white;
     
-
     &::before{
         content: "";
         position: absolute;
         inset: 0;
-        background-image: url('images/buffetcrush-christmas-wallpaper-2009590.jpg');
+        background-image: url('../images/cattalin-new-years-eve-518032.jpg');
         background-size: cover;
         background-position: center;
         filter: brightness(0.3);
