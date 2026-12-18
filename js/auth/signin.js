@@ -31,14 +31,38 @@ function checkCredentials (){
             } else {
                 mailInput.classList.add("is-invalid");
                 passwordInput.classList.add("is-invalid");
+                return null;
             }
         })
         .then(result => {
+            if (!result) {
+                return;
+            }
+
             // il faudra récupérer le bon token
             const token = result.apiToken;
             setToken(token);
             //Placer ce token en cookie
-            setCookie(roleCookieName,result.roles[0],7);
+            const role = Array.isArray(result.roles)
+                ? result.roles[0]
+                : (result.role || "ROLE_CLIENT");
+            setCookie(roleCookieName, role, 7);
+
+            let savedProfile = {};
+            try {
+                savedProfile = JSON.parse(localStorage.getItem("quai-antique-profile") || "{}");
+            } catch {
+                savedProfile = {};
+            }
+            localStorage.setItem("quai-antique-profile", JSON.stringify({
+                firstName: result.firstName || savedProfile.firstName || "",
+                lastName: result.lastName || savedProfile.lastName || "",
+                email: dataForm.get("email"),
+                allergies: savedProfile.allergies || "",
+                guests: savedProfile.guests || ""
+            }));
+            mailInput.classList.remove("is-invalid");
+            passwordInput.classList.remove("is-invalid");
             window.location.replace("/");
         })
         .catch(error => {

@@ -93,12 +93,6 @@ async function savePhotos() {
     photos = photosToSave;
 }
 
-function escapeHtml(value) {
-    const element = document.createElement("div");
-    element.textContent = value;
-    return element.innerHTML;
-}
-
 function renderGallery() {
     const grid = document.getElementById("galleryGrid");
 
@@ -106,22 +100,54 @@ function renderGallery() {
         return;
     }
 
-    grid.innerHTML = photos.map((photo) => `
-        <div class="col">
-            <div class="image-card text-white">
-                <img class="w-100 rounded-5" src="${photo.image}" alt="${escapeHtml(photo.title)}">
-                <p class="titre-image">${escapeHtml(photo.title)}</p>
-                <div class="action-image-buttons">
-                    <button data-show="admin" type="button" class="btn btn-outline-light edit-photo" data-photo-id="${photo.id}" aria-label="Modifier ${escapeHtml(photo.title)}">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                    <button data-show="admin" type="button" class="btn btn-outline-light delete-photo" data-photo-id="${photo.id}" aria-label="Supprimer ${escapeHtml(photo.title)}">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    `).join("");
+    grid.replaceChildren();
+
+    photos.forEach((photo) => {
+        const column = document.createElement("div");
+        column.className = "col";
+
+        const card = document.createElement("div");
+        card.className = "image-card text-white";
+
+        const image = document.createElement("img");
+        image.className = "w-100 rounded-5";
+        image.src = photo.image;
+        image.alt = photo.title;
+
+        const title = document.createElement("p");
+        title.className = "titre-image";
+        title.textContent = photo.title;
+
+        const actions = document.createElement("div");
+        actions.className = "action-image-buttons";
+
+        const editButton = document.createElement("button");
+        editButton.dataset.show = "admin";
+        editButton.type = "button";
+        editButton.className = "btn btn-outline-light edit-photo";
+        editButton.dataset.photoId = photo.id;
+        editButton.setAttribute("aria-label", `Modifier ${photo.title}`);
+
+        const editIcon = document.createElement("i");
+        editIcon.className = "bi bi-pencil-square";
+        editButton.append(editIcon);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.dataset.show = "admin";
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn-outline-light delete-photo";
+        deleteButton.dataset.photoId = photo.id;
+        deleteButton.setAttribute("aria-label", `Supprimer ${photo.title}`);
+
+        const deleteIcon = document.createElement("i");
+        deleteIcon.className = "bi bi-trash";
+        deleteButton.append(deleteIcon);
+
+        actions.append(editButton, deleteButton);
+        card.append(image, title, actions);
+        column.append(card);
+        grid.append(column);
+    });
 }
 
 function readImage(file) {

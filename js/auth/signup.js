@@ -117,6 +117,11 @@ function InscrireUtilisateur() {
             }
         })
         .then(result => {
+            localStorage.setItem("quai-antique-profile", JSON.stringify({
+                firstName: dataForm.get("nom"),
+                lastName: dataForm.get("prenom"),
+                email: dataForm.get("email")
+            }));
             alert("Bravo " + dataForm.get("prenom") + ", vous êtes maintenant inscrit et vous pouvez vous connecter");
             document.location.href = "/signin";
         })
