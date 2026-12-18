@@ -1,6 +1,6 @@
 (() => {
 const STORAGE_KEY = "quai-antique-gallery";
-const defaultPhoto = "/images/salahgraphic-chef-4625935.jpg";
+const defaultPhoto = "images/salahgraphic-chef-4625935.jpg";
 const MAX_IMAGE_DATA_LENGTH = 250000;
 
 const defaultPhotos = Array.from({ length: 6 }, (_, index) => ({
