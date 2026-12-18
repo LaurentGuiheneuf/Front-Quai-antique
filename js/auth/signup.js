@@ -44,7 +44,7 @@ function validateRequired(input){
 
 function validateMail(input){
     //Définir mon regex
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^@\s]+@[^@\s.]+\.[^@\s.]+$/;
     const mailUser = input.value;
     if(mailUser.match(emailRegex)){
         input.classList.add("is-valid");
@@ -117,12 +117,15 @@ function InscrireUtilisateur() {
             }
         })
         .then(result => {
+            const prenomValue = dataForm.get("prenom");
+            const prenom = typeof prenomValue === "string" ? prenomValue : "";
+
             localStorage.setItem("quai-antique-profile", JSON.stringify({
                 firstName: dataForm.get("nom"),
-                lastName: dataForm.get("prenom"),
+                lastName: prenom,
                 email: dataForm.get("email")
             }));
-            alert("Bravo " + dataForm.get("prenom") + ", vous êtes maintenant inscrit et vous pouvez vous connecter");
+            alert("Bravo " + prenom + ", vous êtes maintenant inscrit et vous pouvez vous connecter");
             document.location.href = "/signin";
         })
         .catch(error => {
